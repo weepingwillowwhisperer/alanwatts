@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Willow · Garment Collection · First Drop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1c1916;
+    --paper: #ebe4d8;
+    --paper-deep: #ddd4c4;
+    --mist: rgba(28, 25, 22, 0.62);
+    --rule: rgba(28, 25, 22, 0.16);
+    --cream: #f4efe6;
+    --studio: #6e6e6e;
+    --academy: #7a8fa3;
+    --nest: #6f7f68;
+    --wayfinder: #8a7a6a;
+    --workshop: #6d757c;
+    --mark: #3d4a42;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: multiply;
+  }
+
+  .page { position: relative; z-index: 2; }
+
+  /* —— HERO —— */
+  .hero {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: clamp(1.5rem, 4vw, 3rem) 6vw;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 78% 35%, rgba(111, 127, 104, 0.22), transparent 60%),
+      linear-gradient(160deg, #d8cfc0 0%, var(--paper) 45%, #cfc4b2 100%);
+    z-index: -2;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -8vw;
+    top: 12%;
+    width: min(52vw, 520px);
+    height: min(52vw, 520px);
+    border: 1px solid rgba(28, 25, 22, 0.1);
+    border-radius: 50%;
+    z-index: -1;
+    animation: orbit-fade 1.4s ease both;
+  }
+
+  @keyframes orbit-fade {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .hero-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+
+  .hero-nav a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.25s ease, color 0.25s ease;
+  }
+
+  .hero-nav a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  .hero-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 18ch;
+    padding: 3rem 0 2rem;
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(1.2rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(4.2rem, 14vw, 9.5rem);
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    font-variation-settings: 'opsz' 144;
+  }
+
+  .brand em {
+    font-style: italic;
+    color: var(--mist);
+  }
+
+  .hero-line {
+    margin-top: 1.75rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+    line-height: 1.45;
+    max-width: 28ch;
+    color: var(--ink);
+    opacity: 0.78;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.4rem;
+  }
+
+  .hero-cta a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--ink);
+    transition: opacity 0.2s ease;
+  }
+
+  .hero-cta a:hover { opacity: 0.55; }
+
+  .hero-foot {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mist);
+    padding-bottom: 0.5rem;
+    animation: rise 1s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* —— SECTIONS —— */
+  section {
+    padding: clamp(4rem, 8vw, 7rem) 6vw;
+    border-top: 1px solid var(--rule);
+  }
+
+  .sec-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem 2rem;
+    align-items: end;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    max-width: 1100px;
+  }
+
+  .sec-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--mist);
+  }
+
+  .sec-title {
+    font-weight: 300;
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variation-settings: 'opsz' 144;
+  }
+
+  .sec-title em {
+    font-style: italic;
+    color: var(--mist);
+  }
+
+  .sec-note {
+    grid-column: 2;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    max-width: 42ch;
+    color: var(--mist);
+  }
+
+  /* —— MARKS —— */
+  .marks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    max-width: min(1100px, 100%);
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .mark-cell {
+    background: var(--cream);
+    aspect-ratio: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    padding: clamp(0.9rem, 3vw, 1.5rem);
+    position: relative;
+    transition: background 0.35s ease;
+  }
+
+  .mark-cell:hover { background: #f8f4ec; }
+
+  .mark-cell svg {
+    width: min(42%, 96px);
+    height: auto;
+    stroke: var(--mark);
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .mark-meta {
+    text-align: center;
+  }
+
+  .mark-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .mark-use {
+    margin-top: 0.35rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--mist);
+  }
+
+  .mark-cell .pillar-dot {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  /* —— GARMENT GRAPHICS —— */
+  .graphics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2.5rem 1.75rem;
+    max-width: 1200px;
+  }
+
+  .garment {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    cursor: pointer;
+  }
+
+  .garment-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mist);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .print-board {
+    aspect-ratio: 4 / 5;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  }
+
+  .garment:hover .print-board {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(28, 25, 22, 0.08);
+  }
+
+  .print-board .garment-silhouette {
+    position: absolute;
+    inset: 8% 16% 10%;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  .print-area {
+    position: absolute;
+    left: 22%;
+    right: 22%;
+    top: 28%;
+    bottom: 38%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.65rem;
+  }
+
+  .print-area.leftish {
+    align-items: flex-start;
+    text-align: left;
+    left: 24%;
+    right: 30%;
+  }
+
+  .print-word {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+
+  .print-word.italic {
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: -0.02em;
+    font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  }
+
+  .print-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    max-width: 16ch;
+  }
+
+  .print-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+  }
+
+  .print-rule {
+    width: 2.2rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.45;
+  }
+
+  .garment-copy {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--mist);
+    max-width: 32ch;
+  }
+
+  /* —— SLOGANS —— */
+  .slogan-rail {
+    display: grid;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    max-width: min(1100px, 100%);
+    width: 100%;
+  }
+
+  .slogan {
+    background: var(--ink);
+    color: var(--cream);
+    padding: clamp(1.8rem, 4vw, 2.6rem) clamp(1.4rem, 4vw, 2.8rem);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .slogan:nth-child(even) {
+    background: #25211d;
+  }
+
+  .slogan:hover { background: #32302b; }
+
+  .slogan-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    opacity: 0.45;
+  }
+
+  .slogan-text {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(1.25rem, 3vw, 1.85rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .slogan-text em {
+    font-style: italic;
+    opacity: 0.72;
+  }
+
+  .slogan-place {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.4;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  /* —— PLACEMENT —— */
+  .placement {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 1000px;
+    align-items: center;
+  }
+
+  .placement-map {
+    aspect-ratio: 3 / 4;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+  }
+
+  .placement-sil {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    top: 8%;
+    bottom: 6%;
+    width: auto;
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  .zone {
+    position: absolute;
+    border: 1px dashed rgba(28, 25, 22, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(28, 25, 22, 0.65);
+    background: rgba(111, 127, 104, 0.08);
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .zone:hover {
+    background: rgba(111, 127, 104, 0.18);
+    color: var(--ink);
+  }
+
+  .zone.chest { left: 30%; right: 30%; top: 26%; height: 15%; }
+  .zone.pocket { left: 30%; width: 20%; top: 43%; height: 10%; }
+  .zone.hem { left: 34%; right: 34%; top: 54%; height: 7%; }
+  .zone.inner { left: 38%; right: 38%; top: 11%; height: 7%; }
+
+  .placement-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .placement-list li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .placement-list .z {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--nest);
+    padding-top: 0.2rem;
+  }
+
+  .placement-list strong {
+    font-weight: 400;
+    font-size: 1.15rem;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .placement-list span {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--mist);
+    font-size: 1.05rem;
+  }
+
+  /* —— FOOTER —— */
+  footer {
+    padding: 3rem 6vw 4rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+
+  footer a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+  }
+
+  /* —— LIGHTBOX —— */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 16, 14, 0.92);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .lightbox.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .lightbox-inner {
+    width: min(88vw, 420px);
+    aspect-ratio: 4 / 5;
+    background: var(--cream);
+    position: relative;
+    transform: scale(0.96);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lightbox.open .lightbox-inner { transform: scale(1); }
+
+  .lightbox-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* —— RESPONSIVE —— */
+  @media (max-width: 800px) {
+    .marks-grid { grid-template-columns: repeat(2, 1fr); }
+    .placement { grid-template-columns: 1fr; }
+    .slogan {
+      grid-template-columns: auto 1fr;
+    }
+    .slogan-place { display: none; }
+  }
+
+  @media (max-width: 520px) {
+    .marks-grid { grid-template-columns: 1fr 1fr; }
+    .sec-head { grid-template-columns: 1fr; }
+    .sec-note { grid-column: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <header class="hero">
+    <nav class="hero-nav">
+      <a href="index.html">Palette studies</a>
+      <span>First drop · 06</span>
+    </nav>
+    <div class="hero-main">
+      <h1 class="brand">Willow<em>.</em></h1>
+      <p class="hero-line">Garments that recognize. Not transform.</p>
+      <div class="hero-cta">
+        <a href="#marks">Marks</a>
+        <a href="#graphics">Shirt graphics</a>
+        <a href="#slogans">Slogans</a>
+      </div>
+    </div>
+    <p class="hero-foot">Weeping Willow Whisperer · Garment design collection · Dec 2026</p>
+  </header>
+
+  <!-- MARKS -->
+  <section id="marks">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <h2 class="sec-title">Collection <em>marks</em></h2>
+      <p class="sec-note">A private alphabet. One mark per piece in the first drop. Same line weight. Flat color on fabric. No letters.</p>
+    </div>
+
+    <div class="marks-grid">
+      <div class="mark-cell">
+        <span class="pillar-dot" style="background:var(--nest)"></span>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M12 22 L32 42 L52 22" />
+          <path d="M20 22 L32 34 L44 22" opacity="0.45" />
+        </svg>
+        <div class="mark-meta">
+          <div class="mark-name">Chevron</div>
+          <div class="mark-use">Boundaries Tee</div>
+        </div>
+      </div>
+
+      <div class="mark-cell">
+        <span class="pillar-dot" style="background:var(--academy)"></span>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M14 32 H42" />
+          <path d="M34 22 L46 32 L34 42" />
+          <path d="M18 24 V40" opacity="0.4" />
+        </svg>
+        <div class="mark-meta">
+          <div class="mark-name">Open route</div>
+          <div class="mark-use">Conversation Hoodie</div>
+        </div>
+      </div>
+
+      <div class="mark-cell">
+        <span class="pillar-dot" style="background:var(--nest)"></span>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M20 18 C20 18 16 28 22 34 C28 40 30 48 30 48" />
+          <path d="M44 18 C44 18 48 28 42 34 C36 40 34 48 34 48" />
+          <path d="M26 28 H38" opacity="0.4" />
+        </svg>
+        <div class="mark-meta">
+          <div class="mark-name">Knot</div>
+          <div class="mark-use">Exhausted Cardigan</div>
+        </div>
+      </div>
+
+      <div class="mark-cell">
+        <span class="pillar-dot" style="background:var(--wayfinder)"></span>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="14" />
+          <path d="M22 32 Q32 24 42 32" />
+          <circle cx="32" cy="32" r="2.5" fill="var(--mark)" stroke="none" />
+        </svg>
+        <div class="mark-meta">
+          <div class="mark-name">Closed eye</div>
+          <div class="mark-use">Identity Sweater</div>
+        </div>
+      </div>
+
+      <div class="mark-cell">
+        <span class="pillar-dot" style="background:var(--studio)"></span>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M18 18 L28 28 M28 18 L18 28" />
+          <path d="M36 18 L46 28 M46 18 L36 28" />
+          <path d="M27 36 L37 46 M37 36 L27 46" />
+        </svg>
+        <div class="mark-meta">
+          <div class="mark-name">Cross-stitch</div>
+          <div class="mark-use">Direction Statement Tee</div>
+        </div>
+      </div>
+
+      <div class="mark-cell">
+        <span class="pillar-dot" style="background:var(--workshop)"></span>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="20" cy="28" r="4" />
+          <circle cx="44" cy="28" r="4" />
+          <circle cx="32" cy="44" r="4" />
+          <path d="M23 30 L29 41 M41 30 L35 41 M24 28 H40" />
+        </svg>
+        <div class="mark-meta">
+          <div class="mark-name">Node</div>
+          <div class="mark-use">AI Decision Hoodie</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHIRT GRAPHICS -->
+  <section id="graphics">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <h2 class="sec-title">Shirt <em>graphics</em></h2>
+      <p class="sec-note">Print-area studies for the six-piece first drop. One idea per garment. Chest or interior only. No decorative filler.</p>
+    </div>
+
+    <div class="graphics-grid">
+
+      <article class="garment" data-lightbox="g1">
+        <div class="garment-label"><span>WIL-NES-APR-02</span><span>Nest</span></div>
+        <div class="print-board" id="g1" style="color: var(--nest)">
+          <svg class="garment-silhouette" viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M55 48 L42 88 L32 108 L32 230 Q32 242 44 242 H156 Q168 242 168 230 V108 L158 88 L145 48" />
+            <path d="M55 58 Q28 72 22 118" /><path d="M145 58 Q172 72 178 118" />
+            <path d="M78 48 Q100 40 122 48" />
+          </svg>
+          <div class="print-area">
+            <svg width="36" height="36" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M12 22 L32 42 L52 22" /><path d="M20 22 L32 34 L44 22" opacity="0.45" />
+            </svg>
+            <div class="print-word">No</div>
+            <div class="print-rule"></div>
+            <div class="print-mono">is enough</div>
+          </div>
+        </div>
+        <p class="garment-copy">The Boundaries Tee — mark above a short line. Chest only.</p>
+      </article>
+
+      <article class="garment" data-lightbox="g2">
+        <div class="garment-label"><span>WIL-ACA-APR-01</span><span>Academy</span></div>
+        <div class="print-board" id="g2" style="color: var(--academy)">
+          <svg class="garment-silhouette" viewBox="0 0 200 280" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M52 78 L40 120 L30 142 L30 250 Q30 262 42 262 H158 Q170 262 170 250 V142 L160 120 L148 78" />
+            <path d="M72 78 Q100 42 128 78" />
+          </svg>
+          <div class="print-area" style="top:18%; bottom:55%">
+            <div class="print-mono" style="opacity:0.7">inside hood</div>
+            <div class="print-line">not alone</div>
+          </div>
+          <div class="print-area" style="top:48%; bottom:28%">
+            <svg width="40" height="28" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M14 32 H42" /><path d="M34 22 L46 32 L34 42" />
+            </svg>
+          </div>
+        </div>
+        <p class="garment-copy">The Conversation Hoodie — exterior mark; embroidery only inside the hood.</p>
+      </article>
+
+      <article class="garment" data-lightbox="g3">
+        <div class="garment-label"><span>WIL-NES-APR-01</span><span>Nest</span></div>
+        <div class="print-board" id="g3" style="color: var(--nest)">
+          <svg class="garment-silhouette" viewBox="0 0 200 280" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M100 42 L48 88 L38 110 L38 248 Q38 260 50 260 H150 Q162 260 162 248 V110 L152 88 Z" />
+            <path d="M100 42 L152 88" />
+            <circle cx="100" cy="108" r="2.2" fill="currentColor" stroke="none" />
+            <circle cx="100" cy="148" r="2.2" fill="currentColor" stroke="none" />
+            <circle cx="100" cy="188" r="2.2" fill="currentColor" stroke="none" />
+          </svg>
+          <div class="print-area leftish" style="top:58%; bottom:18%; left:18%">
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M20 18 C20 18 16 28 22 34 C28 40 30 48 30 48" />
+              <path d="M44 18 C44 18 48 28 42 34 C36 40 34 48 34 48" />
+            </svg>
+            <div class="print-mono">left hem · 18mm</div>
+          </div>
+        </div>
+        <p class="garment-copy">The Exhausted Cardigan — no chest type. Knot mark at hem only.</p>
+      </article>
+
+      <article class="garment" data-lightbox="g4">
+        <div class="garment-label"><span>WIL-WAY-APR-02</span><span>Wayfinder</span></div>
+        <div class="print-board" id="g4" style="color: var(--wayfinder)">
+          <svg class="garment-silhouette" viewBox="0 0 200 280" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M48 52 L34 96 L26 124 L26 248 Q26 260 38 260 H162 Q174 260 174 248 V124 L166 96 L152 52" />
+            <ellipse cx="100" cy="52" rx="28" ry="12" />
+          </svg>
+          <div class="print-area">
+            <svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="32" cy="32" r="14" />
+              <path d="M22 32 Q32 24 42 32" />
+              <circle cx="32" cy="32" r="2.5" fill="currentColor" stroke="none" />
+            </svg>
+            <div class="print-word italic" style="margin-top:0.4rem">still</div>
+          </div>
+        </div>
+        <p class="garment-copy">The Identity Sweater — closed-eye mark; one italic word beneath.</p>
+      </article>
+
+      <article class="garment" data-lightbox="g5">
+        <div class="garment-label"><span>WIL-STD-APR-02</span><span>Studio</span></div>
+        <div class="print-board" id="g5" style="color: var(--studio)">
+          <svg class="garment-silhouette" viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M55 48 L42 88 L32 108 L32 230 Q32 242 44 242 H156 Q168 242 168 230 V108 L158 88 L145 48" />
+            <path d="M55 58 Q28 72 22 118" /><path d="M145 58 Q172 72 178 118" />
+            <path d="M78 48 Q100 40 122 48" />
+          </svg>
+          <div class="print-area">
+            <div class="print-word">Clarity</div>
+            <div class="print-rule"></div>
+            <svg width="40" height="22" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M8 8 L16 16 M16 8 L8 16" />
+              <path d="M28 8 L36 16 M36 8 L28 16" />
+              <path d="M20 24 L28 32 M28 24 L20 32" />
+            </svg>
+          </div>
+        </div>
+        <p class="garment-copy">The Direction Statement Tee — single word, cross-stitch under-rule.</p>
+      </article>
+
+      <article class="garment" data-lightbox="g6">
+        <div class="garment-label"><span>WIL-WOP-APR-01</span><span>Workshop</span></div>
+        <div class="print-board" id="g6" style="color: var(--workshop)">
+          <svg class="garment-silhouette" viewBox="0 0 200 280" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M52 78 L40 120 L30 142 L30 250 Q30 262 42 262 H158 Q170 262 170 250 V142 L160 120 L148 78" />
+            <path d="M72 78 Q100 42 128 78" />
+          </svg>
+          <div class="print-area">
+            <svg width="64" height="48" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="20" cy="28" r="4" />
+              <circle cx="44" cy="28" r="4" />
+              <circle cx="32" cy="44" r="4" />
+              <path d="M23 30 L29 41 M41 30 L35 41 M24 28 H40" />
+            </svg>
+            <div class="print-mono">think with · not for</div>
+          </div>
+        </div>
+        <p class="garment-copy">The AI Decision Hoodie — node mark; mono line under, never hype language.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SLOGANS -->
+  <section id="slogans">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <h2 class="sec-title">Slogan <em>studies</em></h2>
+      <p class="sec-note">Lines that can sit on fabric without becoming posters. Observation over encouragement. Each maps to a placement zone.</p>
+    </div>
+
+    <div class="slogan-rail">
+      <div class="slogan" data-copy="No is enough.">
+        <span class="slogan-id">S-01</span>
+        <p class="slogan-text">No <em>is enough.</em></p>
+        <span class="slogan-place">Chest</span>
+      </div>
+      <div class="slogan" data-copy="not alone">
+        <span class="slogan-id">S-02</span>
+        <p class="slogan-text">not alone</p>
+        <span class="slogan-place">Inner hood</span>
+      </div>
+      <div class="slogan" data-copy="still">
+        <span class="slogan-id">S-03</span>
+        <p class="slogan-text"><em>still</em></p>
+        <span class="slogan-place">Chest</span>
+      </div>
+      <div class="slogan" data-copy="Clarity">
+        <span class="slogan-id">S-04</span>
+        <p class="slogan-text">Clarity</p>
+        <span class="slogan-place">Chest</span>
+      </div>
+      <div class="slogan" data-copy="think with · not for">
+        <span class="slogan-id">S-05</span>
+        <p class="slogan-text">think with · <em>not for</em></p>
+        <span class="slogan-place">Chest</span>
+      </div>
+      <div class="slogan" data-copy="replied in my head. three times.">
+        <span class="slogan-id">S-06</span>
+        <p class="slogan-text">replied in my head. <em>three times.</em></p>
+        <span class="slogan-place">Whisper lane</span>
+      </div>
+      <div class="slogan" data-copy="Too insensitive. Too oversensitive. Same person.">
+        <span class="slogan-id">S-07</span>
+        <p class="slogan-text">Too insensitive. Too oversensitive. <em>Same person.</em></p>
+        <span class="slogan-place">Back print</span>
+      </div>
+      <div class="slogan" data-copy="I don’t know what it’s like to be any other way.">
+        <span class="slogan-id">S-08</span>
+        <p class="slogan-text">I don’t know what it’s like <em>to be any other way.</em></p>
+        <span class="slogan-place">Back print</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLACEMENT -->
+  <section id="placement">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <h2 class="sec-title">Placement <em>map</em></h2>
+      <p class="sec-note">Where language and marks are allowed. If it needs a second zone, it is two designs.</p>
+    </div>
+
+    <div class="placement">
+      <div class="placement-map" aria-hidden="true">
+        <svg class="placement-sil" viewBox="0 0 200 280" fill="none" stroke="rgba(28,25,22,0.28)" stroke-width="1.2" preserveAspectRatio="xMidYMid meet">
+          <path d="M55 48 L42 88 L32 108 L32 230 Q32 242 44 242 H156 Q168 242 168 230 V108 L158 88 L145 48" />
+          <path d="M55 58 Q28 72 22 118" /><path d="M145 58 Q172 72 178 118" />
+          <path d="M78 48 Q100 40 122 48" />
+        </svg>
+        <div class="zone chest">Chest</div>
+        <div class="zone pocket">Pocket</div>
+        <div class="zone hem">Hem</div>
+        <div class="zone inner">Inner</div>
+      </div>
+      <ul class="placement-list">
+        <li>
+          <span class="z">Chest</span>
+          <div>
+            <strong>Primary print</strong>
+            <span>One mark, one short line, or a single word. Never both a long slogan and a large mark.</span>
+          </div>
+        </li>
+        <li>
+          <span class="z">Inner</span>
+          <div>
+            <strong>Hood / label</strong>
+            <span>Quiet embroidery. For the wearer only — Conversation Hoodie.</span>
+          </div>
+        </li>
+        <li>
+          <span class="z">Hem</span>
+          <div>
+            <strong>Mark only</strong>
+            <span>Exhausted Cardigan. Small, left-aligned, no type.</span>
+          </div>
+        </li>
+        <li>
+          <span class="z">Back</span>
+          <div>
+            <strong>Whisper lane</strong>
+            <span>Longer observational lines. Separate SKU family from Willow first drop.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>Willow · first drop design collection</span>
+    <span>Draft for review · not production art</span>
+    <a href="index.html">心 Palette studies</a>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden>
+  <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
+  <div class="lightbox-inner" id="lightbox-inner"></div>
+</div>
+
+<script>
+  const lb = document.getElementById('lightbox');
+  const inner = document.getElementById('lightbox-inner');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  function openLightbox(id) {
+    const source = document.getElementById(id);
+    if (!source) return;
+    inner.innerHTML = '';
+    const clone = source.cloneNode(true);
+    clone.id = '';
+    clone.style.width = '100%';
+    clone.style.height = '100%';
+    clone.style.border = 'none';
+    inner.appendChild(clone);
+    lb.hidden = false;
+    requestAnimationFrame(() => lb.classList.add('open'));
+  }
+
+  function closeLightbox() {
+    lb.classList.remove('open');
+    setTimeout(() => {
+      lb.hidden = true;
+      inner.innerHTML = '';
+    }, 280);
+  }
+
+  document.querySelectorAll('.garment[data-lightbox]').forEach((el) => {
+    el.addEventListener('click', () => openLightbox(el.dataset.lightbox));
+  });
+
+  closeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeLightbox();
+  });
+  lb.addEventListener('click', closeLightbox);
+  inner.addEventListener('click', (e) => e.stopPropagation());
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+  });
+
+  document.querySelectorAll('.slogan[data-copy]').forEach((el) => {
+    el.addEventListener('click', async () => {
+      const text = el.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(text);
+        const id = el.querySelector('.slogan-id');
+        const prev = id.textContent;
+        id.textContent = 'Copied';
+        setTimeout(() => { id.textContent = prev; }, 900);
+      } catch (_) { /* ignore */ }
+    });
+  });
+</script>
+</body>
+</html>
